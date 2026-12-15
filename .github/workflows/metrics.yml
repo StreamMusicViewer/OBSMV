@@ -1,0 +1,55 @@
+name: License Metrics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 0"
+  push:
+    branches: [ main ]
+    paths:
+      - "LICENSE"
+      - ".licensed.yml"
+      - ".github/licensed-manifest.yml"
+      - ".github/workflows/metrics.yml"
+      - "deps/**"
+      - "src/third_party/**"
+
+permissions:
+  contents: write
+
+jobs:
+  license-metrics:
+    name: Generate License Metrics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ensure orphan metrics branch exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! git ls-remote --exit-code --heads "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" metrics >/dev/null 2>&1; then
+            git init /tmp/metrics-init
+            cd /tmp/metrics-init
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --orphan metrics
+            printf "# Generated Metrics Assets\n" > README.md
+            git add README.md
+            git commit -m "chore: initialize metrics branch"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/metrics
+          fi
+
+      - name: Render License Metrics SVG
+        uses: StreamMusicViewer/metrics@master
+        with:
+          filename: metrics.plugin.licenses.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          committer_token: ${{ secrets.GITHUB_TOKEN }}
+          committer_branch: metrics
+          committer_message: "chore(metrics): update license metrics [Skip GitHub Action]"
+          template: repository
+          user: StreamMusicViewer
+          repo: OBSMV
+          base: ""
+          plugin_licenses: yes
+          plugin_licenses_legal: yes
+          plugin_licenses_ratio: yes

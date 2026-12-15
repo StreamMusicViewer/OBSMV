@@ -159,3 +159,7 @@ Copy `macos/build/obsmv.so` to `~/Library/Application Support/obs-studio/plugins
 
 Distributed under the GNU General Public License v3.0 (GPL-3.0) — see [LICENSE](LICENSE) for details.
 Developed by [@Ulyxx3](https://github.com/Ulyxx3) for the [StreamMusicViewer](https://github.com/StreamMusicViewer) organization.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/StreamMusicViewer/OBSMV/metrics/metrics.plugin.licenses.svg" alt="OBSMV License Metrics" />
+</p>

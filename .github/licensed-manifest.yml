@@ -1,0 +1,4 @@
+deps/libobs: libobs
+src/third_party/json/json.hpp: nlohmann-json
+src/third_party/kissfft: kissfft
+src/third_party/stb: stb

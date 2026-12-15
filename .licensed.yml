@@ -1,0 +1,6 @@
+name: OBSMV
+cache_path: .licensed
+sources:
+  manifest: true
+manifest:
+  path: .github/licensed-manifest.yml
